@@ -8,9 +8,24 @@ The catalog for SplitIn's independently maintained open-source tools. **All 14 p
 have moved to their own repositories.** Product source, tests, issues and releases belong
 in those repositories; this hub maintains the directory, program guidance and migration records.
 
-<p align="center">
-  <img src="docs/brand/open-internal-tools-banner.webp" alt="Open Internal Tools by SplitInTech">
-</p>
+**Find the right project, open its guide and work in the repository that owns it.**
+
+![Rendered catalogue with projects, distribution formats, supported runtimes and documentation links](docs/screenshots/overview.png)
+
+*A browser view of the project table below. The directory itself requires no installation.*
+
+[Browse projects](#projects) · [Run a project](#getting-started) · [Trace a migration](#migration-and-history) · [Contribute](#contributing)
+
+## Start with a task
+
+| I want to… | Start here |
+| --- | --- |
+| Share a link at an event or let reviewers open an internal app | [AirDrop QR](https://github.com/splitintech/airdrop-qr) for a scannable card or [My Circle](https://github.com/splitintech/my-circle) for restricted access |
+| Build a two-person handoff or a verification screen | [In-app OTP](https://github.com/splitintech/in-app-otp), [Chan Ka Kui](https://github.com/splitintech/chan-ka-kui) or [Dev Tools Client](https://github.com/splitintech/dev-tools-client) |
+| Route a project between Slack and an editor | [Slack Agent HQ](https://github.com/splitintech/slack-agent-hq), [Revolver](https://github.com/splitintech/revolver) and [Agent Router](https://github.com/splitintech/vscode-agent-router) |
+| Rehearse a payment or plan a campaign | [Mark Baum](https://github.com/splitintech/mark-baum) for synthetic payments or [Carl-Allen](https://github.com/splitintech/carl-allen) for publishing |
+
+The migration table retains the names used when the projects moved. The links above use their current repository names. Open a product’s own README for screenshots, setup and limitations. File product issues there. Use this hub to report a missing or incorrect directory entry.
 
 ## Projects
 
