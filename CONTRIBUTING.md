@@ -17,13 +17,33 @@ See the [project catalog](README.md#projects) for each product’s runtime and c
 
 ## Releases
 
-The hub no longer publishes the migrated products. Public package names and existing release-tag conventions remain unchanged. Configure npm trusted publishing or marketplace credentials for the standalone repository before enabling its release workflow. Follow each product's `docs/repository-release.md` where supplied; Moggridge retains its own publishing guide.
+The destination repository owns its releases. Use the channel and guide listed in the
+[project catalog](README.md#projects). Before enabling a registry or marketplace release,
+verify the exact version in that channel and install it in a clean consumer. Each
+product's release record owns its runtime, provider and device qualification.
 
 Historical hub tags and releases remain available. Do not publish the same product from both repositories. The [migration ledger](docs/migrations/2026-10-29.json) records pinned source and destination revisions. The [migration index](docs/migrations/README.md) also covers the four former branch-only projects and Moggridge.
 
 ## Catalog checks
 
-Run `python3 scripts/check-catalog.py` before opening a hub pull request. It validates the product directory, historical references, documentation links, absence of retired product folders/release tooling, and the recorded protection configuration. Live repository rules are managed in GitHub; the checked-in record is a dated snapshot.
+A product maintainer changing the repository name, install channel or availability
+opens a hub issue or pull request with the product's release or acceptance evidence.
+The catalog maintainer updates `docs/catalog.json` and the README together. For a
+rename, update the current repository in the migration index and retain the recorded
+source, destination and migration commit.
+
+Run the offline catalog check and its regression tests before opening the pull request.
+
+```sh
+python3 scripts/check-catalog.py
+python3 -B -m unittest discover -s scripts -v
+```
+
+Run the signed-out checks with `python3 scripts/check-public-links.py`. Open the product
+README and guide to review the documented install channel and current limitations.
+The catalog workflow reports offline integrity and public navigation as separate jobs.
+Product checks and release approvals stay in the owning repository. The checked-in
+protection records document the migration-time rules.
 
 ## Maintainers
 

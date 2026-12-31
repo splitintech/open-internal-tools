@@ -1,6 +1,6 @@
 # open-internal-tools implementation and acceptance plan
 
-30 December 2026 · Proposed work · [Functional readiness audit](https://github.com/splitintech/open-internal-tools/blob/228395b5f99e401053725debcd4c0b5f916d02cd/docs/audits/2026-12-30-functional-readiness.md) · [Planning baseline](https://github.com/splitintech/open-internal-tools/commit/228395b5f99e401053725debcd4c0b5f916d02cd).
+30 December 2026 · Implementation and acceptance record · [Functional readiness audit](https://github.com/splitintech/open-internal-tools/blob/228395b5f99e401053725debcd4c0b5f916d02cd/docs/audits/2026-12-30-functional-readiness.md) · [Planning baseline](https://github.com/splitintech/open-internal-tools/commit/228395b5f99e401053725debcd4c0b5f916d02cd).
 
 **Starting point.** The migration catalog passed its validator. It is usable as a directory.
 
@@ -12,8 +12,8 @@
 
 | Audited workflow | Open work recorded in the audit | Steps |
 | --- | --- | --- |
-| Find the owner | When a repository is renamed, check the destination URL and migration record together. | 1, 2, 3, 4 |
-| Assess a product | The hub has no runtime to exercise. Its green check cannot establish product behavior or provider availability. | 2, 4 |
+| Find the owner | Catalog, README and migration index reconciled for all 14 projects. | 1, 2, 3, 4 |
+| Assess a product | Each entry lists its installation channel, owning maintainer, current limitations and the destination guide. Product qualification stays with that maintainer. | 2, 4 |
 
 ## Implementation sequence
 
@@ -41,9 +41,35 @@ When a product changes name, distribution or availability, have its maintainer f
 
 **Acceptance.** A signed-out reader can find the owner, install channel and current limitations. Directory CI and the individual product’s own verification remain separately identifiable.
 
+## Implementation evidence
+
+| Step | Result |
+| --- | --- |
+| 1. Reconcile destinations | All 14 current catalog IDs match their GitHub repository slugs. The migration index retains each former directory, pinned source snapshot and migrated commit. Five former destination URLs redirect to the recorded canonical repository. Moggridge owns the migrated React folder, while the separate legacy React repository retains its independent history. The JSON ledgers and protection snapshot were preserved. [Migration index](../migrations/README.md). |
+| 2. Verify signed-out navigation | 85 of 85 public URLs resolved to their expected path. The check covered 14 repository landing pages, 14 READMEs, 14 release or acceptance guides, 14 historical source trees and 14 migrated commits. It also checked five legacy repository URLs and their five commit redirects, both Moggridge history links and three SplitIn links. GitHub's page metadata confirmed the expected repository for every GitHub response. |
+| 3. Guard against drift | The offline validator passed on all 14 rows. Six regression cases passed, covering the intact catalog, duplicate IDs, stale repositories and guides, README display name drift, and pinned source changes. |
+| 4. Define ownership | Each row gives the owning maintainer and links directly to the repository's README and release or acceptance guide. The contribution guide describes who updates install channels and limitations and where they record release evidence. [Project catalog](../../README.md#projects) · [Contributor workflow](../../CONTRIBUTING.md#catalog-checks). |
+
+The signed-out comparison used each destination README and its readiness or release
+documentation. Chan Ka Kui's README still includes a bare npm command even though
+its owning acceptance record reports that the exact beta is unavailable in the
+registry. The catalog links to its packed-source walkthrough. The Agent Router
+entry uses the source VSIX and leaves marketplace availability to the extension owner.
+For Moggridge the catalog identifies the beta tarball and distinguishes the older
+public registry version. Signed-out HTTP checks qualify these directory links. Each
+product owns fresh install, hardware, vendor or deployment acceptance.
+
 ## Verification
 
-- Run the repository catalog and migration consistency check. `python3 scripts/check-catalog.py`.
+```sh
+python3 scripts/check-catalog.py
+python3 -B -m unittest discover -s scripts -v
+python3 scripts/check-public-links.py --receipts /tmp/catalog-navigation.json
+```
+
+The `Catalog integrity` workflow runs the offline validator and regressions in
+`check`. The separate `public-navigation` job runs on pull requests and manual
+dispatches. Its requests use no GitHub token, cookie or application credentials.
 
 ## Recovery and handoff
 
